@@ -1,0 +1,7 @@
+6
+CD_Projekt_Red The_Witcher_3 2015 55.5 899.00
+Valve Half_Life_2 2004 13.0 225.00
+Larian_Studios Baldurs_Gate_3 2023 75.0 1199.00
+Valve Portal_2 2011 9.0 225.00
+Rockstar_Games Red_Dead_Redemption_2 2018 50.0 1499.00
+Bethesda Skyrim 2011 34.0 799.00
