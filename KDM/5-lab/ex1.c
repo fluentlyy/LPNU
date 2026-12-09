@@ -4,7 +4,7 @@
 
 #define N 8
 
-// Функція перевірки коректності вагової матриці
+
 bool validate_matrix(int W[N][N]) {
     for (int i = 0; i < N; i++) {
         if (W[i][i] != 0) {
@@ -25,7 +25,7 @@ bool validate_matrix(int W[N][N]) {
     return true;
 }
 
-// Алгоритм найближчого сусіда для пошуку гамільтонового циклу
+
 void nearest_neighbor_tsp(int W[N][N], int start_vertex) {
     if (start_vertex < 1 || start_vertex > N) {
         printf("Error\n");
@@ -41,7 +41,7 @@ void nearest_neighbor_tsp(int W[N][N], int start_vertex) {
     int current = start_idx;
     route[0] = start_vertex;
 
-    // Проходимо решту N - 1 вершин
+   
     for (int step = 1; step < N; step++) {
         int nearest = -1;
         int min_dist = INT_MAX;
@@ -59,11 +59,11 @@ void nearest_neighbor_tsp(int W[N][N], int start_vertex) {
         current = nearest;
     }
 
-    // Останній прохід: повернення у початкову вершину
+    
     total_weight += W[current][start_idx];
     route[N] = start_vertex;
 
-    // Виведення результату
+   
     printf("Gamilton loop: ");
     for (int i = 0; i <= N; i++) {
         printf("%d", route[i]);
@@ -75,7 +75,7 @@ void nearest_neighbor_tsp(int W[N][N], int start_vertex) {
 }
 
 int main() {
-    // Вагова матриця для Варіанту 8 (табл. 5.2)
+   
     int W_var8[N][N] = {
         {0, 7, 3, 5, 4, 6, 2, 3},
         {7, 0, 6, 1, 5, 1, 1, 2},
