@@ -54,8 +54,26 @@ void printNodesInfo(struct Node **ppHead){
     }
         
     printf("--------------------------------------------------------------------------------\n");
-    
-    
+}
+
+void delLetterD(struct Node **ppHead){
+
+    while(*ppHead != NULL && (*ppHead)->bookInfo.bookName[0] == 'D'){
+        struct Node *tmp = *ppHead;
+        *ppHead = tmp->next;
+        free(tmp);
+    }
+
+    struct Node *curr = *ppHead;
+    while(curr != NULL){
+        if(curr->next != NULL && curr->next->bookInfo.bookName[0] == 'D'){
+            struct Node *tmp = curr->next;
+            curr->next = tmp->next;
+            free(tmp);
+        }else{
+            curr = curr->next;
+        }
+    }
 }
 
 int main(){
@@ -73,17 +91,56 @@ int main(){
     fscanf(pFile, "%d", &bookCount);
 
     int starterCount = 0;
-    printf("Enter a starter amount of books(1 - 4): ");
+    struct Book library[bookCount];
+
+    printf("Enter a starter amount of books(1 - %d): ", bookCount);
     scanf("%d", &starterCount);
 
-    for(int i = 0; i < starterCount; i++){
-        struct Book exampleBook;
-        fscanf(pFile, "%s %s %d %d %lf", exampleBook.author, exampleBook.bookName, &exampleBook.bookDate, &exampleBook.bookPages, &exampleBook.bookPrice);
-        insertNode(&pHead, exampleBook);
+    for(int i = 0; i < bookCount; i++){
+        fscanf(pFile, "%s %s %d %d %lf", library[i].author, library[i].bookName, &library[i].bookDate, &library[i].bookPages, &library[i].bookPrice);
     }
 
+    for(int i = 0; i < starterCount; i++){
+        insertNode(&pHead, library[i]);
+    }
+
+    printf("Initial list of books:\n");
     printNodesInfo(&pHead);
-    
+
+    printf("Catalog:\n");
+    for(int i = starterCount; i < bookCount; i++){
+        printf("%d %s %s %d %d %lf\n", i + 1, library[i].author, library[i].bookName, library[i].bookDate, library[i].bookPages, library[i].bookPrice);
+    }
+
+    while(1){
+        int bookIndex;
+        printf("Enter the number of book to add to node list (0 to exit | -1 to delete books letter D): ");
+        scanf("%d", &bookIndex);
+
+        if(bookIndex == 0){
+            break;
+        }
+
+        if(bookIndex == -1){
+            delLetterD(&pHead);
+            printNodesInfo(&pHead);
+        }
+
+        if(bookIndex < 1 || bookIndex > bookCount){
+            if(bookIndex == -1){
+                continue;
+            }
+            printf("Invalid book number. Please try again.\n");
+            continue;
+        }
+
+        
+
+        insertNode(&pHead, library[bookIndex - 1]);
+        printf("Book added to the list.\n");
+        printNodesInfo(&pHead);
+    }
+
 
     return 0;
 }
