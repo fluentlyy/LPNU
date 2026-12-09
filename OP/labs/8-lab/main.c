@@ -52,7 +52,8 @@ int main(void){
     strcpy(library[8].bookName, "asdasdasd");
     library[8].bookDate = 1999;
     library[8].bookPages = 122;
-    library[8].bookPrice = 123.0;
+    library[8
+    ].bookPrice = 123.0;
 
 
     fclose(books);
