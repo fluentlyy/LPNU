@@ -1,9 +1,6 @@
 #include <stdio.h>
-#include <stdbool.h>
-
 #define N 6
 
-// Перевірка коректності матриці суміжності (тільки 0 та 1)
 bool validate_adj_matrix(int M[N][N]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
@@ -16,7 +13,6 @@ bool validate_adj_matrix(int M[N][N]) {
     return true;
 }
 
-// Виведення матриці на екран
 void print_matrix(int mat[N][N], const char* title) {
     printf("\n%s:\n", title);
     for (int i = 0; i < N; i++) {
@@ -28,7 +24,6 @@ void print_matrix(int mat[N][N], const char* title) {
     }
 }
 
-// Копіювання матриці
 void copy_matrix(int src[N][N], int dst[N][N]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
@@ -37,7 +32,6 @@ void copy_matrix(int src[N][N], int dst[N][N]) {
     }
 }
 
-// Булеве множення двох квадратних матриць
 void bool_mult(int A[N][N], int B[N][N], int C[N][N]) {
     int temp[N][N];
     for (int i = 0; i < N; i++) {
@@ -54,8 +48,6 @@ void bool_mult(int A[N][N], int B[N][N], int C[N][N]) {
     }
     copy_matrix(temp, C);
 }
-
-// Поелементне логічне АБО (диз'юнкція) двох матриць
 void bool_or(int A[N][N], int B[N][N]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
@@ -63,8 +55,6 @@ void bool_or(int A[N][N], int B[N][N]) {
         }
     }
 }
-
-// Спосіб 1: Обчислення через степені матриці суміжності
 void reachability_by_powers(int M[N][N], int result[N][N]) {
     int current_power[N][N];
     char title[64];
@@ -82,8 +72,6 @@ void reachability_by_powers(int M[N][N], int result[N][N]) {
 
     print_matrix(result, "M*");
 }
-
-// Спосіб 2: Алгоритм Воршелла
 void reachability_by_warshall(int M[N][N], int W[N][N]) {
     char title[64];
     copy_matrix(M, W);
@@ -100,8 +88,6 @@ void reachability_by_warshall(int M[N][N], int W[N][N]) {
 
     print_matrix(W, " M* (Worshell)");
 }
-
-// Порівняння двох матриць на ідентичність
 bool are_equal(int A[N][N], int B[N][N]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
@@ -110,9 +96,7 @@ bool are_equal(int A[N][N], int B[N][N]) {
     }
     return true;
 }
-
 int main() {
-    // Матриця суміжності для Варіанту 8 (табл. 5.4, ваги не враховуємо)
     int M_var8[N][N] = {
         {0, 1, 0, 1, 0, 0},
         {0, 0, 1, 0, 0, 0},
@@ -133,7 +117,7 @@ int main() {
     reachability_by_warshall(M_var8, res2);
 
     if (are_equal(res1, res2)) {
-        printf("\nCorrect!\n");
+        printf("\nCorrect\n");
     } else {
         printf("\nError\n");
     }
