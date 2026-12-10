@@ -4,12 +4,10 @@
 #define MAX_E (MAX_V * (MAX_V - 1) / 2)
 
 typedef struct {
-    int u;      // перша вершина (0..n-1)
-    int v;      // друга вершина (0..n-1)
-    int weight; // вага ребра
+    int u;      
+    int v;      
+    int weight; 
 } Edge;
-
-// Виведення поточного розбиття вершин на підмножини
 void print_sets(int comp[], int n) {
     int printed[MAX_V] = {0};
     printf("   Sets: ");
@@ -64,7 +62,6 @@ int main(void) {
         }
     }
 
-    // Перевірка симетричності матриці (неорієнтований граф)
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
             if (matrix[i][j] != matrix[j][i]) {
@@ -81,7 +78,7 @@ int main(void) {
         }
     }
 
-    // Крок 1. Сортування ребер за зростанням ваги
+
     for (int i = 0; i < edge_count - 1; i++) {
         for (int j = 0; j < edge_count - 1 - i; j++) {
             if (edges[j].weight > edges[j + 1].weight) {
@@ -98,14 +95,14 @@ int main(void) {
     }
     printf("\n");
 
-    // Крок 2. Розбиття вершин на одноелементні підмножини
+  
     for (int i = 0; i < n; i++) {
         comp[i] = i;
     }
     printf("\nStep 2. Initial partition:\n");
     print_sets(comp, n);
 
-    // Кроки 3-4. Основний цикл алгоритму Краскала
+ 
     printf("\nSteps 3-4. Building MST:\n");
     int mst_count = 0;
     int total_weight = 0;

@@ -3,7 +3,6 @@
 #define MAX_LEN 100
 #define MAX_V (MAX_LEN + 2)
 
-// Перевірка, чи є вершина k у залишку коду code[start .. len-1]
 int is_in_code(int code[], int start, int len, int k) {
     for (int j = start; j < len; j++) {
         if (code[j] == k) {
@@ -13,7 +12,6 @@ int is_in_code(int code[], int start, int len, int k) {
     return 0;
 }
 
-// Виведення поточного стану коду та множини невикористаних вершин X
 void print_state(int code[], int start, int len, int used[], int n) {
     printf("   Code: [");
     for (int j = start; j < len; j++) {
@@ -84,7 +82,6 @@ int main(void) {
         print_state(code, i + 1, len, used, n);
     }
 
-    // Останнє ребро між двома останніми невикористаними вершинами
     int last1 = -1, last2 = -1;
     for (int k = 1; k <= n; k++) {
         if (!used[k]) {
