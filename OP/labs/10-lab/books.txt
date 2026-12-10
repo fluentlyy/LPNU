@@ -1,4 +1,4 @@
-8
+25
 Shevchenko_T.H. Kobzar 1840 115 250.50
 Orwell_G. 1984 1949 328 310.00
 Zhadan_S.V. Voroshylovhrad 2010 440 380.75
@@ -7,3 +7,20 @@ King_S. The_Shining 1977 447 420.25
 Andrukhovych_Yu.I. Rekreatsii 1992 176 215.00
 Sapkowski_A. The_Witcher 1993 320 350.00
 Kidruk_M.I. Ne_ozyraisia_i_movchy 2017 512 450.80
+Herbert_F. Dune 1965 412 480.00
+Stoker_B. Dracula 1897 418 295.50
+Cervantes_M. Don_Quixote 1605 863 520.00
+Franko_I.Ya. Zakhar_Berkut 1883 224 195.00
+Ukrainka_L. Lisova_Pisna 1911 160 180.40
+Bahrianyi_I.P. Tyhrolovy 1944 304 275.00
+Kotsiubynskyi_M. Tini_zabutykh_predkiv 1911 128 165.00
+McCarthy_C. Doroha 2006 287 340.00
+Tolkien_J.R.R. The_Hobbit 1937 310 390.00
+Rowling_J.K. Harry_Potter 1997 320 410.50
+Bradbury_R. Fahrenheit_451 1953 256 260.00
+Huxley_A. Brave_New_World 1932 288 305.00
+Doyle_A.C. Baskerville_Hound 1902 256 240.00
+Verne_J. Dity_kapitana_Hranta 1867 544 360.00
+Bulgakov_M. Dog_Heart 1925 144 190.00
+Carroll_L. Alice_in_Wonderland 1865 192 220.00
+Remarque_E.M. Three_Comrades 1936 496 370.25
